@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b20">
+  <title>지식왕 챌린지</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">◆</span><span>KNOWLEDGE KING</span></div>
+      <div class="top-stats">
+        <span class="top-pill" title="보유 코인">🪙 <b id="topCoins">0</b></span>
+        <span class="top-pill" title="총 지식왕 점수">👑 <b id="topTotal">0</b></span>
+        <button id="soundToggle" class="small-btn" aria-label="효과음 켜고 끄기">🔊 사운드 ON</button>
+      </div>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="pixel-cloud cloud-one"></div><div class="pixel-cloud cloud-two"></div>
+        <div class="hero-castle">🏰</div>
+        <div class="hero-copy">
+          <p class="eyebrow">PIXEL ADVENTURE · QUIZ + MINI-GAME RPG</p>
+          <h1>지식왕<br><span>챌린지!</span></h1>
+          <p class="intro">퀴즈를 풀고 블록 미니게임까지 클리어해<br>전설의 지식왕이 되어 보세요!</p>
+          <button id="startBtn" class="main-btn">게임 시작 <span>▶</span></button>
+          <button id="continueBtn" class="text-btn">스테이지 선택하기</button>
+        </div>
+        <div class="hero-ground"><span>🟩</span><span>🟫</span><span>🟩</span><span>🟫</span><span>🟩</span><span>🟫</span><span>🟩</span><span>🟫</span><span>🟩</span></div>
+      </div>
+      <div class="howto howto-four">
+        <div><b>❓ 퀴즈 5문제</b><small>정답과 콤보로 점수 획득</small></div>
+        <div><b>🎮 3종 미니게임</b><small>파쿠르·보물·몬스터 생존</small></div>
+        <div><b>🪙 코인 &amp; 보너스</b><small>미니게임 성공 시 추가 지급</small></div>
+        <div><b>🧰 퀴즈 아이템</b><small>힌트·50:50·생명 블록</small></div>
+      </div>
+    </section>
+
+    <section id="stageScreen" class="screen">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHOOSE YOUR WORLD</p><h2>월드 선택</h2></div>
+        <div class="total-score">총 지식왕 점수 <b id="homeBest">0</b></div>
+      </div>
+      <div id="stageGrid" class="stage-grid"></div>
+      <button class="back-btn" data-screen="homeScreen">← 처음으로</button>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <button id="quitBtn" class="small-btn">← 나가기</button>
+        <div class="stage-name" id="stageName">과학 월드</div>
+        <div class="score-pill">⭐ <span id="scoreValue">0</span></div>
+      </div>
+      <div class="world-scene">
+        <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="player" id="player">🧑‍🚀</div>
+        <div class="chest">🎁</div>
+        <div class="scene-ground"></div>
+      </div>
+      <div class="status-row">
+        <span id="questionCount">문제 1 / 5</span>
+        <span id="lives">❤️ ❤️ ❤️</span>
+        <span id="combo">🔥 콤보 0</span>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <article class="question-card">
+        <div class="question-meta"><span id="categoryTag">과학</span><span id="questionNumber">QUESTION 01</span></div>
+        <h2 id="questionText">문제가 여기에 표시됩니다.</h2>
+        <div id="answerGrid" class="answer-grid"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="utility-row">
+          <button id="hintBtn" class="item-btn">💡 힌트 <small>1회</small></button>
+          <button id="fiftyBtn" class="item-btn">🧱 50:50 <small>1회</small></button>
+          <button id="lifeBtn" class="item-btn">❤️ 생명 블록 <small>1회</small></button>
+        </div>
+        <button id="nextBtn" class="main-btn next-btn" disabled>다음 문제 <span>▶</span></button>
+      </article>
+    </section>
+
+    <section id="miniIntroScreen" class="screen">
+      <div class="result-card mini-intro-card">
+        <div class="trophy" id="miniIntroIcon">🧱</div>
+        <p class="eyebrow">QUIZ CLEAR · MINI-GAME GATE</p>
+        <h2 id="miniIntroTitle">블록 파쿠르</h2>
+        <p id="miniIntroDesc" class="mini-intro-desc">장애물과 용암을 피해 보물상자까지 도착하세요!</p>
+        <div class="mini-info-grid">
+          <div><span>현재 퀴즈 점수</span><b id="miniIntroQuizScore">500</b></div>
+          <div><span>제한 시간</span><b id="miniIntroTime">45초</b></div>
+          <div><span>성공 보상</span><b id="miniIntroReward">+200점 · 🪙</b></div>
+        </div>
+        <div class="control-box">
+          <strong>🕹️ 조작 방법</strong>
+          <p id="miniIntroControls">PC: 방향키 또는 WASD 이동 · 스페이스바 점프<br>모바일: 화면 방향키와 점프 버튼 사용</p>
+        </div>
+        <button id="miniStartBtn" class="main-btn">미니게임 입장! <span>▶</span></button>
+        <button class="back-btn" data-screen="stageScreen">월드 선택으로</button>
+      </div>
+    </section>
+
+    <section id="miniGameScreen" class="screen">
+      <div class="game-head">
+        <button id="miniQuitBtn" class="small-btn">← 나가기</button>
+        <div class="stage-name"><span id="miniStageName">일반 상식 월드</span> · <small id="miniModeLabel">블록 파쿠르</small></div>
+        <button id="padToggleBtn" class="small-btn pad-toggle-btn">🎮 화면 패드</button>
+      </div>
+      <div class="mini-hud">
+        <span class="hud-pill hud-time">⏱️ <b id="miniTimer">30</b>초</span>
+        <span class="hud-pill" id="miniHearts">❤️ ❤️ ❤️</span>
+        <span class="hud-pill">🪙 <b id="miniCoins">0</b></span>
+        <span class="hud-pill">⭐ <b id="miniScore">0</b></span>
+        <span class="hud-pill hud-goal" id="miniGoal">목표: 보물상자 도착</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="miniCanvas" width="640" height="384"></canvas>
+        <div id="miniBanner" class="mini-banner" aria-live="polite"></div>
+      </div>
+      <div id="touchControls" class="touch-controls">
+        <div class="dpad" aria-label="방향 패드">
+          <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="위">▲</button>
+          <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="왼쪽">◀</button>
+          <div class="pad-center"></div>
+          <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="오른쪽">▶</button>
+          <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="아래">▼</button>
+        </div>
+        <div class="action-pad">
+          <button type="button" id="touchJumpBtn" class="jump-btn" data-dir="jump">점프 / 대시<small>SPACE</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="miniFailScreen" class="screen">
+      <div class="result-card game-over">
+        <div class="trophy">🌋</div>
+        <p class="eyebrow">MINI-GAME FAILED</p>
+        <h2>미니게임 실패!</h2>
+        <p id="miniFailReason">목숨을 모두 잃었거나 시간이 초과되었어요.</p>
+        <div class="result-stats mini-fail-stats">
+          <div><b id="miniFailQuizScore">500</b><small>유지된 퀴즈 점수</small></div>
+          <div><b id="miniFailCoins">0</b><small>획득 코인</small></div>
+          <div><b id="miniFailMiniScore">0</b><small>미니게임 점수</small></div>
+        </div>
+        <button id="miniRetryBtn" class="main-btn">다시 도전하기 <span>▶</span></button>
+        <button id="miniFailFullRetryBtn" class="text-btn">퀴즈부터 다시 풀기</button>
+        <button class="back-btn" data-screen="stageScreen">월드 선택으로</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="trophy">🏆</div>
+        <p class="eyebrow">WORLD CLEAR</p>
+        <h2 id="resultTitle">월드 클리어!</h2>
+        <div id="stars" class="stars">★★★</div>
+        <div class="result-score"><span>스테이지 최종 점수 (퀴즈 + 미니게임)</span><b id="resultScore">750</b></div>
+        <div class="score-breakdown">
+          <div><span>퀴즈 점수</span><b id="resultQuizScore">500</b></div>
+          <div><span>미니게임 보너스</span><b id="resultMiniScore">+250</b></div>
+          <div><span>획득 코인</span><b id="resultCoins">🪙 5</b></div>
+          <div><span>총 지식왕 점수</span><b id="resultTotalKing">👑 750</b></div>
+        </div>
+        <div class="result-stats">
+          <div><b id="correctCount">5</b><small>정답</small></div>
+          <div><b id="wrongCount">0</b><small>오답</small></div>
+          <div><b id="bestCombo">5</b><small>최고 콤보</small></div>
+        </div>
+        <p id="resultMessage">훌륭해요! 다음 월드에 도전하세요.</p>
+        <button id="resultNextBtn" class="main-btn">다음 월드 <span>▶</span></button>
+        <button id="retryBtn" class="text-btn">스테이지 다시 도전하기</button>
+        <button class="back-btn" data-screen="stageScreen">월드 선택으로</button>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen">
+      <div class="result-card game-over">
+        <div class="trophy">💔</div><p class="eyebrow">GAME OVER</p>
+        <h2>아쉽지만 실패!</h2>
+        <p>퀴즈 목숨을 모두 잃었어요.<br>다시 도전하면 지식이 더 쌓일 거예요.</p>
+        <button id="gameOverRetry" class="main-btn">다시 도전하기</button>
+        <button class="back-btn" data-screen="stageScreen">월드 선택으로</button>
+      </div>
+    </section>
+
+    <footer>© KNOWLEDGE KING CHALLENGE <span>QUIZ &amp; PIXEL ADVENTURE!</span></footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
